@@ -41,6 +41,24 @@ func TestLines(t *testing.T) {
 	}
 }
 
+func TestLinesFrontmatter(t *testing.T) {
+	src := "---\r\ntitle: Trip\r\ntags: [a, b]\r\n---\r\n# Trip\r\n- [ ] pack\r\n"
+	want := []Line{
+		{Kind: "h1", Text: "Trip", Line: 4},
+		{Kind: "task", Text: "pack", Line: 5},
+	}
+	if got := Lines(src); !reflect.DeepEqual(got, want) {
+		t.Fatalf("got  %+v\nwant %+v", got, want)
+	}
+	if got := ToggleTask("---\ntitle: Trip\n---\n- [ ] pack", 3); got != "---\ntitle: Trip\n---\n- [x] pack" {
+		t.Errorf("toggle after frontmatter: %q", got)
+	}
+	// A rule at the top that isn't closed is still a rule.
+	if got := Lines("---\ntext"); len(got) != 2 || got[0].Kind != "rule" {
+		t.Errorf("unclosed: %+v", got)
+	}
+}
+
 func TestLinesMixed(t *testing.T) {
 	src := "## Plan\n\nSome **bold** and _it_ and [a link](https://x.y) in snake_case_name.\n" +
 		"- see [ ] later\n- [ ]\n> quote\n\n---\n```\n# not a heading\n```\n\n\n"
