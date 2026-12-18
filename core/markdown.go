@@ -92,7 +92,13 @@ func Lines(src string) []Line {
 			out = append(out, Line{Kind: "gap"})
 		}
 	}
+	// Frontmatter kept by an import (Obsidian properties) isn't shown, but
+	// its lines still count so tasks keep their source line numbers.
+	skip := notefile.FrontmatterLines(src)
 	for i, raw := range strings.Split(strings.ReplaceAll(src, "\r\n", "\n"), "\n") {
+		if i < skip {
+			continue
+		}
 		if fence.MatchString(raw) {
 			inCode = !inCode
 			continue
