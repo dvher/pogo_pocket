@@ -3,7 +3,7 @@ module github.com/dvher/pogo_pocket/core
 go 1.26.0
 
 require (
-	github.com/dvher/pogo v0.4.0
+	github.com/dvher/pogo v0.4.1
 	github.com/google/uuid v1.6.0
 )
 
