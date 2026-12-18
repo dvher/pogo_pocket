@@ -7,7 +7,10 @@ plugins {
 
 android {
     namespace = "dev.pogo.pocket"
-    compileSdk = 37
+    // Compose 1.13 (BOM 2026.12) needs API 37.1 to compile against.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
@@ -84,7 +87,7 @@ dependencies {
 
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.activity:activity-compose:1.10.1")
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material:material-icons-core")
